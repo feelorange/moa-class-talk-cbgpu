@@ -1,0 +1,16 @@
+services:
+  web:
+    image: ghcr.io/feelorange/moa-class-talk@sha256:59dc8482a830cb5505a53a50206ff9a08e0311b1a3363bf5b4e7db6368aaa901
+    ports:
+      - "3000:3000"
+    environment:
+      MOA_ADMIN_DIGEST: ${MOA_ADMIN_DIGEST:-}
+    volumes:
+      - moa_data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/board?room=6').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  moa_data:
