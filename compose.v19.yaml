@@ -1,6 +1,6 @@
 services:
   web:
-    image: ghcr.io/feelorange/moa-class-talk@sha256:77a9dfc242ea040e9f725a17299fd0960d729cc52e2f38de74601bf0cfcc9a61
+    image: ghcr.io/feelorange/moa-class-talk@sha256:ba0cbed2b402a7074c73389b5a6857f182076b0ac5119864e621c8f19bac5a4b
     ports:
       - "3000:3000"
     environment:
