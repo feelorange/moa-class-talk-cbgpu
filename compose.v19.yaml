@@ -1,6 +1,7 @@
 services:
   web:
-    image: ghcr.io/feelorange/moa-class-talk@sha256:c11a62346ed9b52628f4687d5d34481e73d5758194f4000c127e1f229534a5d0
+    image: ghcr.io/feelorange/moa-class-talk:cbgpu-v19
+    pull_policy: always
     ports:
       - "3000:3000"
     environment:
