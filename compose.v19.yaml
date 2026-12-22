@@ -1,14 +1,11 @@
 services:
   web:
-    image: ghcr.io/feelorange/moa-class-talk@sha256:4107bd2760aa7c9f5bd5af6a8bd817dbd828352d3e2971277b0a21707db26405
+    image: ghcr.io/feelorange/moa-class-talk@sha256:c11a62346ed9b52628f4687d5d34481e73d5758194f4000c127e1f229534a5d0
     ports:
       - "3000:3000"
     environment:
       MOA_ADMIN_DIGEST: ${MOA_ADMIN_DIGEST:-}
       MOA_CBGPU_ORIGIN: https://moa-class-talk.server.cbgpu.com
-      GMAIL_REDIRECT_URI: https://moa-class-talk.server.cbgpu.com/api/gmail/callback
-      GMAIL_CLIENT_ID: ${GMAIL_CLIENT_ID:-}
-      GMAIL_CLIENT_SECRET: ${GMAIL_CLIENT_SECRET:-}
     volumes:
       - moa_data:/data
     healthcheck:
